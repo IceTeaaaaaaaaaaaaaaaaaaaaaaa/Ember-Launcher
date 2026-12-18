@@ -178,7 +178,7 @@ export function App() {
         <div className="workspace">
           <AnimatePresence initial={false}>
             {!collapsed && (
-              <motion.div className="sidebar-shell" initial={{ width: 0, marginRight: -10, opacity: 0 }} animate={{ width: 248, marginRight: 0, opacity: 1 }} exit={{ width: 0, marginRight: -10, opacity: 0 }} transition={{ type: "spring", stiffness: 420, damping: 40 }}>
+              <motion.div className="sidebar-shell" initial={{ width: 0, marginRight: -10, opacity: 0 }} animate={{ width: 220, marginRight: 0, opacity: 1 }} exit={{ width: 0, marginRight: -10, opacity: 0 }} transition={{ type: "spring", stiffness: 420, damping: 40 }}>
                 <Sidebar />
               </motion.div>
             )}

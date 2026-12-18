@@ -97,3 +97,29 @@ describe("library", () => {
     expect(nameFromPath("C:\\Games\\Hollow_Knight.exe")).toBe("Hollow Knight");
   });
 });
+
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { readFromAsar } from "../src/main/asar";
+
+describe("readFromAsar", () => {
+  it("reads a file out of an asar archive", () => {
+    const body = Buffer.from(JSON.stringify({ name: "x", version: "1.2.3" }));
+    const other = Buffer.from("hello");
+    const header = Buffer.from(JSON.stringify({ files: { "a.txt": { size: other.length, offset: "0" }, "package.json": { size: body.length, offset: String(other.length) } } }));
+    const pad = (4 - (header.length % 4)) % 4;
+    const pickle = Buffer.alloc(8 + header.length + pad);
+    pickle.writeUInt32LE(4 + header.length + pad, 0);
+    pickle.writeUInt32LE(header.length, 4);
+    header.copy(pickle, 8);
+    const size = Buffer.alloc(8);
+    size.writeUInt32LE(4, 0);
+    size.writeUInt32LE(pickle.length, 4);
+    const file = join(mkdtempSync(join(tmpdir(), "asar-")), "app.asar");
+    writeFileSync(file, Buffer.concat([size, pickle, other, body]));
+    expect(JSON.parse(readFromAsar(file, "package.json")!.toString()).version).toBe("1.2.3");
+    expect(readFromAsar(file, "a.txt")!.toString()).toBe("hello");
+    expect(readFromAsar(file, "missing.json")).toBeNull();
+  });
+});

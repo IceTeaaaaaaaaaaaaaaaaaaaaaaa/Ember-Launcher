@@ -80,27 +80,27 @@ function Home() {
         <div className="hh-big">{top ? top.name : "Ember Launcher"}</div>
         <div className="hh-sub">{top ? `Last opened ${timeAgo(top.lastLaunched)} · ${sub}` : sub || "Everything you run, in one place"}</div>
         {top ? (
-          <button className="hh-pill" onClick={() => void launchApp(top)}>
+          <button className="hh-pill liquid" onClick={() => void launchApp(top)}>
             <Play size={14} fill="currentColor" style={{ marginRight: 8, verticalAlign: -2 }} />
             Continue
           </button>
         ) : (
-          <button className="hh-pill" onClick={() => appStore.set({ sheet: { kind: "add" } })}>
+          <button className="hh-pill liquid" onClick={() => appStore.set({ sheet: { kind: "add" } })}>
             Add your first app
           </button>
         )}
         <div className="hh-actions">
           <button className="hh-act" onClick={() => appStore.set({ palette: true, paletteQuery: "" })}>
-            <span className="hh-ico"><Search size={22} /></span>Search
+            <span className="hh-ico liquid"><Search size={22} /></span>Search
           </button>
           <button className="hh-act" onClick={() => appStore.set({ sheet: { kind: "add" } })}>
-            <span className="hh-ico"><Plus size={22} /></span>Add
+            <span className="hh-ico liquid"><Plus size={22} /></span>Add
           </button>
           <button className="hh-act" onClick={() => nav({ name: "library", filter: "all" })}>
-            <span className="hh-ico"><LayoutGrid size={22} /></span>Library
+            <span className="hh-ico liquid"><LayoutGrid size={22} /></span>Library
           </button>
           <button className="hh-act" onClick={() => nav({ name: "stats" })}>
-            <span className="hh-ico"><Clock3 size={22} /></span>Play time
+            <span className="hh-ico liquid"><Clock3 size={22} /></span>Play time
           </button>
         </div>
       </div>

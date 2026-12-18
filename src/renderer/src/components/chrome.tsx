@@ -37,19 +37,19 @@ export function TopBar() {
           <ChevronRight size={19} strokeWidth={1.75} />
         </button>
       </div>
-      <button className="search-pill" onClick={() => appStore.set({ palette: true, paletteQuery: "" })}>
+      <button className="search-pill liquid" onClick={() => appStore.set({ palette: true, paletteQuery: "" })}>
         <Search size={14} />
         <span>Search apps, games and commands</span>
         <span className="kbd">{modKey()} K</span>
       </button>
       <div className="tb-right">
-        <button className="icon-btn" onClick={() => appStore.set({ sheet: { kind: "add" } })} aria-label="Add app" title="Add an app">
+        <button className="icon-btn round liquid" onClick={() => appStore.set({ sheet: { kind: "add" } })} aria-label="Add app" title="Add an app">
           <Plus size={18} strokeWidth={1.75} />
         </button>
-        <button className="icon-btn" onClick={setTheme} aria-label="Switch theme" title={light ? "Dark mode" : "Light mode"}>
+        <button className="icon-btn round liquid" onClick={setTheme} aria-label="Switch theme" title={light ? "Dark mode" : "Light mode"}>
           {light ? <Moon size={17} strokeWidth={1.75} /> : <Sun size={17} strokeWidth={1.75} />}
         </button>
-        <button className="icon-btn" onClick={() => appStore.set({ settings: "general" })} aria-label="Settings" title="Settings">
+        <button className="icon-btn round liquid" onClick={() => appStore.set({ settings: "general" })} aria-label="Settings" title="Settings">
           <Gear size={17} strokeWidth={1.75} />
         </button>
       </div>
@@ -60,7 +60,7 @@ export function TopBar() {
 function NavRow({ icon, label, route, active, count, onContextMenu, dot }: { icon: React.ReactNode; label: string; route: Route; active: boolean; count?: number; onContextMenu?: (e: React.MouseEvent) => void; dot?: boolean }) {
   return (
     <button className={`nav-row ${active ? "active" : ""}`} onClick={() => nav(route)} onContextMenu={onContextMenu}>
-      {active && <Glide id="nav" />}
+      {active && <Glide id="nav" className="liquid" />}
       <span className="nav-ic">{icon}</span>
       <span className="nav-label">{label}</span>
       {dot && <span className="nav-dot" title="Updates available" />}
@@ -91,7 +91,7 @@ export function Sidebar() {
       { label: "Delete category", icon: <Trash2 size={15} />, danger: true, onClick: () => void call("renameCategory", c, "") },
     ]);
   return (
-    <nav className="sidebar panel">
+    <nav className="sidebar">
       <div className="side-scroll">
         <NavRow icon={<House size={16} strokeWidth={1.75} />} label="Home" route={{ name: "home" }} active={r.name === "home"} />
         <NavRow icon={<Flame size={16} strokeWidth={1.75} />} label="Ember apps" route={{ name: "ember" }} active={r.name === "ember"} dot={emberUpdates} />
@@ -126,7 +126,7 @@ function SidebarFoot({ running }: { running: number }) {
   const on = !!mcp?.running;
   return (
     <div className="sidebar-foot">
-      <button className="ai-chip" onClick={() => appStore.set({ settings: "integrations" })} title="AI agents (MCP server)">
+      <button className="ai-chip liquid" onClick={() => appStore.set({ settings: "integrations" })} title="AI agents (MCP server)">
         <span className={`dot ${on ? "live" : ""}`} />
         {on ? "MCP on" : "MCP off"}
       </button>

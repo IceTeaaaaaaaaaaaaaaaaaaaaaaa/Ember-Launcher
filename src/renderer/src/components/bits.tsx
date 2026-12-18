@@ -9,8 +9,8 @@ export const spring = { type: "spring" as const, stiffness: 400, damping: 30 };
 export const glideSpring = { type: "spring" as const, stiffness: 520, damping: 40 };
 
 /** The selection highlight that slides between the items of one group (tabs, sidebar rows, segments). */
-export function Glide({ id }: { id: string }) {
-  return <motion.span layoutId={id} className="glide" transition={glideSpring} aria-hidden />;
+export function Glide({ id, className = "" }: { id: string; className?: string }) {
+  return <motion.span layoutId={id} className={`glide ${className}`} transition={glideSpring} aria-hidden />;
 }
 
 /** Each app's own logo (its app icon in miniature) lives in ./logo.tsx, so this file stays shared. */

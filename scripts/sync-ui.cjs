@@ -3,7 +3,7 @@
 const fs = require("fs");
 const path = require("path");
 const src = path.resolve(process.argv[2] || path.join(__dirname, "../../Ember-Music"));
-const files = ["src/renderer/src/styles/app.css", "src/renderer/src/lib/scenes.ts", "src/renderer/src/lib/theme.ts", "src/renderer/src/components/bits.tsx", "src/renderer/src/components/raindrops.tsx"];
+const files = ["src/renderer/src/styles/app.css", "src/renderer/src/styles/ember-ui.css", "src/renderer/src/lib/liquid.ts", "src/renderer/src/lib/scenes.ts", "src/renderer/src/lib/theme.ts", "src/renderer/src/components/bits.tsx", "src/renderer/src/components/raindrops.tsx"];
 let n = 0;
 for (const f of files) {
   const from = path.join(src, f);

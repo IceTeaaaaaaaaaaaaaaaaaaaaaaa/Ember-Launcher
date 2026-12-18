@@ -5,6 +5,7 @@ import { execFile, spawn } from "node:child_process";
 import path from "node:path";
 import type { EmberApp, EmberStatus } from "../core/types.js";
 import { compareVersions, EMBER_APPS, pickAsset, ReleaseAsset, versionFromName } from "../core/ember.js";
+import { readFromAsar } from "./asar";
 
 interface RegEntry {
   name: string;
@@ -42,14 +43,13 @@ function readUninstallKeys(): Promise<RegEntry[]> {
 
 /** The installed version from the app's own package.json (packed in app.asar, or unpacked in app/). */
 function asarVersion(exe: string): string {
-  for (const pkg of ["app.asar", "app"]) {
-    try {
-      // Electron reads inside .asar archives transparently.
-      const v = JSON.parse(readFileSync(path.join(path.dirname(exe), "resources", pkg, "package.json"), "utf8")).version;
-      if (v) return v;
-    } catch {
-      /* try the next layout */
-    }
+  const res = path.join(path.dirname(exe), "resources");
+  try {
+    const packed = readFromAsar(path.join(res, "app.asar"), "package.json");
+    const v = JSON.parse((packed ?? readFileSync(path.join(res, "app", "package.json"))).toString("utf8")).version;
+    if (v) return v;
+  } catch {
+    /* no readable package.json */
   }
   return "";
 }
