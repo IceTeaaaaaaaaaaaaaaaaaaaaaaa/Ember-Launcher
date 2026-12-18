@@ -12,6 +12,7 @@ import { Updater } from "./updater.js";
 import { icons } from "./icons.js";
 import type { AppEntry, ScanCandidate } from "../core/types.js";
 import { kindForPath, nameFromPath, sameTarget } from "../core/library.js";
+import { appUserModelId, fixShortcuts } from "./winid";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const TOP_BAR = 44;
@@ -28,7 +29,8 @@ function releasesUrl(): string {
 }
 
 app.setName("Ember Launcher");
-if (process.platform === "win32") app.setAppUserModelId("app.ember.launcher");
+const AUMID = appUserModelId("app.ember.launcher");
+if (process.platform === "win32") app.setAppUserModelId(AUMID);
 if (process.env.EMBER_LAUNCHER_DATA) app.setPath("userData", path.resolve(process.env.EMBER_LAUNCHER_DATA));
 
 if (!app.requestSingleInstanceLock()) {
@@ -408,6 +410,7 @@ app.on("window-all-closed", () => {
 });
 
 app.whenReady().then(async () => {
+    fixShortcuts(AUMID);
   nativeTheme.themeSource = config.appearance.theme === "system" ? "system" : config.appearance.theme;
   if (process.platform === "darwin") app.dock?.setIcon(nativeImage.createFromPath(path.join(here, "../../resources/icon.png")));
   createMain();
