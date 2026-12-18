@@ -1,0 +1,40 @@
+# Builds Ember Launcher for Windows and publishes a GitHub Release when you push a version tag
+# (npm run release). Installed copies find the new version there and update themselves.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  # Create the release once, up front, so parallel uploads can't make duplicates.
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          V="${TAG#v}"
+          NOTES="Windows installer: Ember-Launcher-Setup-$V.exe. Installed copies update themselves."
+          gh release view "$TAG" --repo "$REPO" || gh release create "$TAG" --repo "$REPO" --title "Ember Launcher $V" --notes "$NOTES"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
+
+  build:
+    needs: release
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npx electron-vite build
+      - run: npx electron-builder --win --publish always
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
