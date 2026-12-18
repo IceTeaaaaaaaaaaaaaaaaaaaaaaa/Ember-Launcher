@@ -21,8 +21,24 @@ function options(el: HTMLElement): GlassOptions {
   return { ...BASE, radius, tint: accent ? `rgba(${rgb}, 0.22)` : null };
 }
 
+// Elements that are hidden (e.g. the phone bottom bar on desktop) get their glass once they have a size,
+// so the shape is read from the real layout.
+const waiting = new ResizeObserver((entries) => {
+  for (const e of entries) {
+    const el = e.target as HTMLElement;
+    if (el.offsetWidth && el.offsetHeight) {
+      waiting.unobserve(el);
+      if (el.isConnected && el.matches(SELECTOR)) attach(el);
+    }
+  }
+});
+
 function attach(el: HTMLElement) {
   if (live.has(el)) return;
+  if (!el.offsetWidth || !el.offsetHeight) {
+    waiting.observe(el);
+    return;
+  }
   try {
     live.set(el, glass(el, options(el)));
     el.classList.add("gl-on");
