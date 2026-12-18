@@ -12,12 +12,13 @@
     "app": "electron-vite build && electron .",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "icon": "electron scripts/make-icon.cjs",
+    "icon": "electron scripts/make-icons.mjs launcher",
     "dist": "electron-vite build && electron-builder --publish never",
     "dist:win": "electron-vite build && electron-builder --win --publish never",
     "release": "npm version patch && git push --follow-tags",
     "test:e2e": "electron-vite build && node tests/e2e/smoke.mjs .e2e",
-    "sync-ui": "node scripts/sync-ui.cjs"
+    "sync-ui": "node scripts/sync-ui.cjs",
+    "icons": "electron scripts/make-icons.mjs"
   },
   "license": "MIT",
   "author": "Ember",

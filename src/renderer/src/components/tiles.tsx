@@ -1,5 +1,6 @@
 // App icons, cards and rows; Ember app tiles.
 import { Download, NotebookPen, Disc3, PenTool, Rocket, Play, Star, Globe, Folder, Gamepad2, AppWindow, ExternalLink } from "lucide-react";
+import { useId } from "react";
 import type { AppEntry, EmberApp, EmberStatus } from "../../../core/types";
 import { formatPlaytime, timeAgo } from "../../../core/library";
 import { useCover, useIcon } from "../lib/hooks";
@@ -86,11 +87,22 @@ export function AppRow({ app, index }: { app: AppEntry; index: number }) {
 
 const GLYPH = { notebook: NotebookPen, music: Disc3, pen: PenTool, rocket: Rocket } as const;
 
+/** The app's icon, as on the desktop: its glyph in an orange gradient on the dark Ember tile (scripts/make-icons.mjs). */
 export function EmberGlyph({ app, size = 56 }: { app: EmberApp; size?: number }) {
   const G = GLYPH[app.glyph];
+  const id = "eg" + useId().replace(/[^a-z0-9]/gi, "");
   return (
-    <span className="ember-glyph" style={{ width: size, height: size, borderRadius: size * 0.27, background: `linear-gradient(145deg, ${app.colors[0]}, ${app.colors[1]})`, boxShadow: `0 10px 30px -8px ${app.colors[1]}aa` }}>
-      <G size={size * 0.5} strokeWidth={1.8} color="#fff" />
+    <span className="ember-glyph" style={{ width: size, height: size, borderRadius: size * 0.22, ["--gs" as string]: `${Math.max(2, size * 0.05)}px` }}>
+      <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden>
+        <defs>
+          <linearGradient id={id} gradientUnits="userSpaceOnUse" x1="3" y1="2" x2="21" y2="22">
+            <stop offset="0" stopColor="#ffd60a" />
+            <stop offset=".45" stopColor="#ff9f0a" />
+            <stop offset="1" stopColor="#ff5a00" />
+          </linearGradient>
+        </defs>
+      </svg>
+      <G size={size * 0.56} strokeWidth={1.9} color={`url(#${id})`} />
     </span>
   );
 }
