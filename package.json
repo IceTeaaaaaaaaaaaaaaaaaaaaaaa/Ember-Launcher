@@ -1,7 +1,7 @@
 {
   "name": "ember-launcher",
   "productName": "Ember Launcher",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "One calm home for every Ember app, your games and your programs: launch, install, update and track play time.",
   "main": "out/main/index.js",
   "type": "module",
